@@ -1,0 +1,18 @@
+{
+  "name": "us-robot-scan",
+  "version": "0.1.0",
+  "description": "Robotic ultrasound scanning know-how and scripts: safety prechecks, probe/camera calibration, force-controlled contact, skin-normal alignment, anatomy-guided targets and a retro loop for updating the know-how.",
+  "author": {
+    "name": "JSeo-KIMM",
+    "url": "https://github.com/JSeo-KIMM"
+  },
+  "repository": "https://github.com/JSeo-KIMM/roboticUS",
+  "keywords": [
+    "ultrasound",
+    "robotics",
+    "ur-robot",
+    "force-control",
+    "phantom"
+  ],
+  "license": "MIT"
+}

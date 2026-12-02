@@ -1,0 +1,14 @@
+{
+  "name": "roboticUS",
+  "owner": { "name": "JSeo-KIMM", "url": "https://github.com/JSeo-KIMM" },
+  "description": "Know-how and tools for robotic ultrasound scanning with Claude Code (UR robot + force/torque sensor + ultrasound probe + RealSense cameras).",
+  "plugins": [
+    {
+      "name": "us-robot-scan",
+      "source": "./plugins/us-robot-scan",
+      "description": "Robotic ultrasound scanning: safety checks, probe calibration, force-controlled contact, skin-normal alignment, anatomy-guided targets (xiphoid, kidney short/long axis) and a retro loop that turns each experiment into new know-how.",
+      "category": "robotics",
+      "tags": ["ultrasound", "robotics", "ur-robot", "force-control", "medical-imaging"]
+    }
+  ]
+}

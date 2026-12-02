@@ -1,0 +1,29 @@
+# us-robot-scan site configuration (copy to ./us_robot_config.yaml in your experiment folder)
+# Values below are from the original UR3e + AFT200 + ALPINION setup. Re-measure for yours.
+
+robot_ip: 192.168.0.12            # UR (ur_rtde) controller
+
+ft_sensor:
+  lib_path: /path/to/URUSRobot_python   # folder that contains aft200_sensor.py (c_AFT200ForceSensor)
+  can_channel: can0                     # sudo ip link set can0 type can bitrate 1000000 && sudo ip link set can0 up
+
+ultrasound:
+  capture_device: 12              # HDMI capture board index (v4l2-ctl --list-devices, "USB3 Video", first node)
+  roi: [276, 110, 738, 545]       # left, top, right, bottom of the image area in the 1024x768 capture
+  mm_per_px: 0.377                # ROI scale at the current depth setting (16 cm)
+
+cameras:                          # Intel RealSense serial numbers
+  probe_cam_serial: "000000000000"      # camera1, mounted on the tool (color + depth)
+  overview_cam_serial: "000000000000"   # camera2, sees the whole scene
+
+probe:
+  # Controller TCP offset was 0 (flange). Probe face position in the tool frame:
+  tip_offset_m: [0.0, 0.0, 0.180]
+  # camera1 -> tool rotation and flange origin in camera1 coordinates (pivot calibration,
+  # see reference/calibration.md). Re-calibrate whenever the probe or camera is re-mounted.
+  cam_to_tool_R:
+    - [0.99915, -0.04120, 0.00118]
+    - [0.03884, 0.95059, 0.30801]
+    - [-0.01381, -0.30770, 0.95138]
+  flange_in_cam_m: [0.01617, 0.08159, -0.00492]
+  probe_mask_px: [560, 800, 390]  # camera1 pixels covered by the probe body: u0, u1, v0
