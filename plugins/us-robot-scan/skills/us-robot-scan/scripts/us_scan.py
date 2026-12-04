@@ -251,6 +251,8 @@ def main():
         # OpenCV in this env is headless -> display with pygame
         pygame.init()
         sw, sh = int(disp_w * DISPLAY_SCALE), int((disp_h + 60) * DISPLAY_SCALE)
+        import os
+        os.environ["SDL_VIDEO_WINDOW_POS"] = f"{max(0, pygame.display.Info().current_w - sw - 30)},0"
         screen = pygame.display.set_mode((sw, sh))
         pygame.display.set_caption("Ultrasound Image")
 

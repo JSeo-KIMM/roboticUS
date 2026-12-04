@@ -36,3 +36,19 @@
 - 녹화 fps는 `cap.get(CAP_PROP_FPS)`(30)를 쓴다. 고정 20 fps로 저장했다가 재생이 1.5배 느려진 적이 있다.
 - 녹화는 두 가지를 남긴다: 상태 표시를 붙인 `*.mp4`, 초음파 ROI만 담은 `*_raw.mp4`. 프레임별 위치·힘은 `*_frames.csv`.
 - 장비 화면 시계가 움직이고 freeze 표시가 없으면 장비는 동작 중이다. 접촉했는데 영상이 검으면 접촉각, 굴곡, 젤 부족 순으로 의심한다.
+
+## 실험 모니터링 카메라 (`monitor_cam.py`)
+
+- 실험 전체를 기록하는 USB 웹캠 (기준 실험실에서는 "실모캠"이라 부른다). 설정 `monitor_cam.device`에 `/dev/v4l/by-id/...` 경로를 쓴다 (`/dev/videoN` 번호는 바뀐다).
+- 1080p 30 fps는 **MJPG**로만 나온다 (YUYV는 1080p에서 5 fps). `exposure_dynamic_framerate=0`으로 두어도 실제 약 28 fps → 녹화 fps는 시작 2 s 동안 잰 값을 쓴다.
+- 녹화: `<out>/REC_ON` 파일이 있는 동안 녹화, 지우면 저장 (`monitor_YYYYmmdd_HHMMSS.mp4`, 1080p 약 70 MB/분). 사용자가 "녹화시작/녹화그만"이라고 하면 이 파일을 만들고 지운다. 창에서 `r`/`s` 키도 된다.
+- 프로세스 종료는 PID로 한다. `pkill -f monitor_cam`을 같은 셸 명령줄에 쓰면 그 셸도 패턴에 걸려 죽는다 (exit 144).
+
+## 창 배치
+
+- 왼쪽 위: 모니터 카메라 (폭 400 px). 오른쪽 위: 초음파 창 (`place_us_window`, 창 테두리가 가로 약 28 px를 더하므로 오른쪽 여백 30 px).
+- 위치는 `SDL_VIDEO_WINDOW_POS`를 `pygame.display.set_mode` 전에 정한다. `xwininfo -name <제목>`으로 확인.
+
+## precheck에 남길 것
+
+- 0점 전 FT 원래 값 (기준 장비 2026-12-04: Fx −0.27, Fy −9.03, Fz −8.71 N, 프로브 수직). 다음 점검과 비교해 프로브 재장착을 알아챈다.

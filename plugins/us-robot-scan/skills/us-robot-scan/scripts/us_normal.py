@@ -82,6 +82,18 @@ DT = 0.008
 DISPLAY_SCALE = 2.0        # ultrasound window size (recordings keep the original size)
 
 
+def place_us_window(w, margin=30):
+    """Put the next pygame window in the top-right corner of the screen (call after pygame.init,
+    before set_mode). The top-left corner is kept for the monitor-camera window. The margin covers
+    the window-manager frame (~28 px) so the window stays fully on screen."""
+    import os
+    try:
+        sw = pygame.display.Info().current_w
+    except Exception:
+        sw = 1920
+    os.environ["SDL_VIDEO_WINDOW_POS"] = f"{max(0, sw - w - margin)},0"
+
+
 def log(m):
     print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
 
@@ -467,6 +479,7 @@ def main(args):
         dw, dh = int((b - t) * 1.333), b - t
         pygame.init()
         sw, sh = int(dw * DISPLAY_SCALE), int((dh + 60) * DISPLAY_SCALE)
+        place_us_window(sw)
         screen = pygame.display.set_mode((sw, sh))
         pygame.display.set_caption("Ultrasound Image")
         wr = cv2.VideoWriter(f"us_normal_{stamp}.mp4", cv2.VideoWriter_fourcc(*"mp4v"), fps, (dw, dh + 60))

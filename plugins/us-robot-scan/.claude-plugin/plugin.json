@@ -1,7 +1,7 @@
 {
   "name": "us-robot-scan",
-  "version": "0.1.0",
-  "description": "Robotic ultrasound scanning know-how and scripts: safety prechecks, probe/camera calibration, force-controlled contact, skin-normal alignment, anatomy-guided targets and a retro loop for updating the know-how.",
+  "version": "0.2.0",
+  "description": "Robotic ultrasound scanning know-how and scripts: safety prechecks, probe/camera calibration, force-controlled contact, skin-normal alignment, anatomy-guided targets (xiphoid, kidney, liver lesions), lesion marking, an experiment-monitoring webcam and a retro loop for updating the know-how.",
   "author": {
     "name": "JSeo-KIMM",
     "url": "https://github.com/JSeo-KIMM"

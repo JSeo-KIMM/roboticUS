@@ -372,6 +372,7 @@ def main(a):
         dw, dh = int(rh * 1.333), rh
         sw, sh = int(dw * U.DISPLAY_SCALE), int((dh + 60) * U.DISPLAY_SCALE)
         pygame.init()
+        U.place_us_window(sw)
         screen = pygame.display.set_mode((sw, sh))
         pygame.display.set_caption("Ultrasound Image")
         wr = cv2.VideoWriter(f"{tag}.mp4", cv2.VideoWriter_fourcc(*"mp4v"), fps, (dw, dh + 60))

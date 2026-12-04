@@ -27,3 +27,8 @@ probe:
     - [-0.01381, -0.30770, 0.95138]
   flange_in_cam_m: [0.01617, 0.08159, -0.00492]
   probe_mask_px: [560, 800, 390]  # camera1 pixels covered by the probe body: u0, u1, v0
+
+monitor_cam:                      # optional webcam that records the whole experiment (monitor_cam.py)
+  device: /dev/v4l/by-id/usb-YOUR_WEBCAM-video-index0   # ls -l /dev/v4l/by-id/ (stable across re-plugging)
+  width: 1920                     # MJPG gives 1080p30 on cheap UVC webcams; YUYV only 5 fps at 1080p
+  height: 1080
